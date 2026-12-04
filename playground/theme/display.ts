@@ -1,0 +1,431 @@
+import type { Theme, ThemeComponents } from '@salvon/ui'
+import { keyframes } from '@salvon/ui/esixs'
+
+const focusRing = (t: Theme, offset = 2) => ({
+  outline: `2px solid ${t.vars.color.focus}`,
+  outlineOffset: offset,
+})
+
+const buttonReset = {
+  appearance: 'none',
+  border: 0,
+  margin: 0,
+  padding: 0,
+  background: 'transparent',
+  font: 'inherit',
+  color: 'inherit',
+} as const
+
+const reducedMotion = '@media (prefers-reduced-motion: reduce)'
+
+const expand = keyframes({
+  from: { gridTemplateRows: '0fr', opacity: 0 },
+  to: { gridTemplateRows: '1fr', opacity: 1 },
+})
+
+const slide = keyframes({
+  from: { transform: 'translateX(-100%)' },
+  to: { transform: 'translateX(250%)' },
+})
+
+const spin = keyframes({ to: { transform: 'rotate(360deg)' } })
+
+export const components: ThemeComponents = {
+  Avatar: {
+    styles: {
+      root: (t) => ({
+        display: 'inline-flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        flexShrink: 0,
+        width: 40,
+        height: 40,
+        borderRadius: t.vars.radius.full,
+        overflow: 'hidden',
+        background: t.vars.color.accentSoft,
+        color: t.vars.color.accent,
+        fontSize: t.vars.font.md,
+        fontWeight: 600,
+        userSelect: 'none',
+        '&[data-size="sm"]': { width: 28, height: 28, fontSize: t.vars.font.sm },
+        '&[data-size="lg"]': { width: 56, height: 56, fontSize: t.vars.font.xl },
+      }),
+      image: { width: '100%', height: '100%', objectFit: 'cover' },
+      fallback: { lineHeight: 1, letterSpacing: '0.02em' },
+    },
+  },
+
+  Card: {
+    defaultProps: { elevation: 0 },
+    styles: {
+      root: (t) => ({
+        display: 'flex',
+        flexDirection: 'column',
+        minWidth: 0,
+        border: `1px solid ${t.vars.color.border}`,
+        borderRadius: t.vars.radius.lg,
+        background: t.vars.color.surface,
+        color: t.vars.color.text,
+        '&[data-elevation="1"]': { boxShadow: t.vars.shadow.sm },
+        '&[data-elevation="2"]': { boxShadow: t.vars.shadow.md },
+        '&[data-elevation="3"]': { boxShadow: t.vars.shadow.lg },
+        '&[data-blank]': { borderColor: 'transparent', background: 'transparent' },
+      }),
+      header: (t) => ({
+        padding: `${t.vars.space[4]} ${t.vars.space[4]} 0`,
+        fontSize: t.vars.font.md,
+        fontWeight: 600,
+      }),
+      content: (t) => ({
+        flex: 1,
+        padding: t.vars.space[4],
+        fontSize: t.vars.font.md,
+        lineHeight: 1.5,
+        color: t.vars.color.textMuted,
+      }),
+      footer: (t) => ({
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'space-between',
+        gap: t.vars.space[2],
+        padding: `${t.vars.space[3]} ${t.vars.space[4]}`,
+        borderTop: `1px solid ${t.vars.color.border}`,
+        fontSize: t.vars.font.sm,
+        color: t.vars.color.textMuted,
+      }),
+    },
+  },
+
+  Chip: {
+    slotProps: { remove: { children: '×', 'aria-label': 'Remove' } },
+    styles: {
+      root: (t) => ({
+        gap: t.vars.space[1],
+        height: 24,
+        maxWidth: '100%',
+        padding: `0 ${t.vars.space[2]}`,
+        border: '1px solid transparent',
+        borderRadius: t.vars.radius.full,
+        background: t.vars.color.surfaceAlt,
+        color: t.vars.color.text,
+        fontSize: t.vars.font.sm,
+        fontWeight: 500,
+        whiteSpace: 'nowrap',
+        transition: `background ${t.vars.duration.fast}, border-color ${t.vars.duration.fast}`,
+        '&[data-tone="accent"]': { background: t.vars.color.accentSoft, color: t.vars.color.accent },
+        '&[data-tone="success"]': { background: t.vars.color.successSoft, color: t.vars.color.success },
+        '&[data-tone="warning"]': { background: t.vars.color.warningSoft, color: t.vars.color.warning },
+        '&[data-tone="danger"]': { background: t.vars.color.dangerSoft, color: t.vars.color.danger },
+        '&[data-removable]': { paddingRight: t.vars.space[1] },
+        '&[data-clickable]': { cursor: 'pointer', borderColor: t.vars.color.border, background: 'transparent' },
+        '&[data-clickable]:hover': { background: t.vars.color.surfaceAlt },
+        '&[aria-pressed="true"]': {
+          borderColor: t.vars.color.accent,
+          background: t.vars.color.accentSoft,
+          color: t.vars.color.accent,
+        },
+        '&[aria-pressed="true"]:hover': { background: t.vars.color.accentSoft },
+        '&:focus-visible': focusRing(t),
+        '&[data-disabled]': { opacity: 0.5, cursor: 'not-allowed' },
+      }),
+      label: { overflow: 'hidden', textOverflow: 'ellipsis' },
+      remove: (t) => ({
+        ...buttonReset,
+        display: 'inline-flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        flexShrink: 0,
+        width: 16,
+        height: 16,
+        borderRadius: t.vars.radius.full,
+        fontSize: t.vars.font.md,
+        lineHeight: 1,
+        cursor: 'pointer',
+        opacity: 0.7,
+        // tint of the chip's own tone, whatever it is
+        '&:hover': { opacity: 1, background: 'color-mix(in srgb, currentColor 18%, transparent)' },
+        '&:focus-visible': focusRing(t, 0),
+        '&[data-disabled]': { cursor: 'not-allowed', opacity: 0.7, background: 'transparent' },
+      }),
+    },
+  },
+
+  Meter: {
+    styles: {
+      root: (t) => ({
+        display: 'grid',
+        gridTemplateColumns: 'minmax(0, 1fr) auto',
+        alignItems: 'baseline',
+        gap: `${t.vars.space[1]} ${t.vars.space[3]}`,
+        fontSize: t.vars.font.md,
+      }),
+      label: (t) => ({ fontWeight: 500, color: t.vars.color.text }),
+      value: (t) => ({
+        fontSize: t.vars.font.sm,
+        fontVariantNumeric: 'tabular-nums',
+        color: t.vars.color.textMuted,
+        '[data-level="warning"] > &': { color: t.vars.color.warning },
+        '[data-level="danger"] > &': { color: t.vars.color.danger },
+      }),
+      track: (t) => ({
+        gridColumn: '1 / -1',
+        height: 8,
+        borderRadius: t.vars.radius.full,
+        overflow: 'hidden',
+        background: t.vars.color.surfaceAlt,
+        boxShadow: `inset 0 0 0 1px ${t.vars.color.border}`,
+      }),
+      indicator: (t) => ({
+        height: '100%',
+        borderRadius: t.vars.radius.full,
+        background: t.vars.color.accent,
+        transition: `width ${t.vars.duration.normal}, background ${t.vars.duration.normal}`,
+        '[data-level="ok"] &': { background: t.vars.color.success },
+        '[data-level="warning"] &': { background: t.vars.color.warning },
+        '[data-level="danger"] &': { background: t.vars.color.danger },
+      }),
+    },
+  },
+
+  Progress: {
+    styles: {
+      root: (t) => ({
+        display: 'grid',
+        gridTemplateColumns: 'minmax(0, 1fr) auto',
+        alignItems: 'baseline',
+        gap: `${t.vars.space[1]} ${t.vars.space[3]}`,
+        fontSize: t.vars.font.md,
+      }),
+      label: (t) => ({ fontWeight: 500, color: t.vars.color.text }),
+      value: (t) => ({
+        fontSize: t.vars.font.sm,
+        fontVariantNumeric: 'tabular-nums',
+        color: t.vars.color.textMuted,
+        '&[data-complete]': { color: t.vars.color.success },
+      }),
+      track: (t) => ({
+        gridColumn: '1 / -1',
+        height: 8,
+        borderRadius: t.vars.radius.full,
+        overflow: 'hidden',
+        background: t.vars.color.surfaceAlt,
+        boxShadow: `inset 0 0 0 1px ${t.vars.color.border}`,
+      }),
+      indicator: (t) => ({
+        height: '100%',
+        borderRadius: t.vars.radius.full,
+        background: t.vars.color.accent,
+        transition: `width ${t.vars.duration.normal}, background ${t.vars.duration.normal}`,
+        '&[data-complete]': { background: t.vars.color.success },
+        '&[data-indeterminate]': {
+          width: '40%',
+          animation: `${slide} 1.4s ease-in-out infinite`,
+          [reducedMotion]: { width: '100%', animation: 'none', opacity: 0.5 },
+        },
+      }),
+    },
+  },
+
+  Tabs: {
+    styles: {
+      root: (t) => ({
+        '&[data-orientation="vertical"]': { display: 'flex', gap: t.vars.space[4] },
+      }),
+      list: (t) => ({
+        display: 'flex',
+        gap: t.vars.space[1],
+        borderBottom: `1px solid ${t.vars.color.border}`,
+        '&[data-orientation="vertical"]': {
+          flexDirection: 'column',
+          flexShrink: 0,
+          minWidth: 160,
+          borderBottom: 0,
+          borderRight: `1px solid ${t.vars.color.border}`,
+        },
+      }),
+      tab: (t) => ({
+        ...buttonReset,
+        padding: `${t.vars.space[2]} ${t.vars.space[3]}`,
+        borderRadius: `${t.vars.radius.sm} ${t.vars.radius.sm} 0 0`,
+        fontSize: t.vars.font.md,
+        color: t.vars.color.textMuted,
+        textAlign: 'left',
+        whiteSpace: 'nowrap',
+        cursor: 'pointer',
+        transition: `color ${t.vars.duration.fast}, background ${t.vars.duration.fast}`,
+        '&[data-orientation="vertical"]': { borderRadius: `${t.vars.radius.sm} 0 0 ${t.vars.radius.sm}` },
+        '&:hover': { color: t.vars.color.text, background: t.vars.color.surfaceAlt },
+        '&[data-selected]': { color: t.vars.color.accent, boxShadow: `inset 0 -2px 0 ${t.vars.color.accent}` },
+        '&[data-selected][data-orientation="vertical"]': { boxShadow: `inset -2px 0 0 ${t.vars.color.accent}` },
+        '&:focus-visible': focusRing(t, -2),
+        '&[data-disabled]': { opacity: 0.5, cursor: 'not-allowed', background: 'transparent' },
+        '&[data-disabled]:hover': { color: t.vars.color.textMuted },
+      }),
+      panel: (t) => ({
+        padding: `${t.vars.space[4]} 0 0`,
+        fontSize: t.vars.font.md,
+        lineHeight: 1.5,
+        color: t.vars.color.text,
+        '&[data-orientation="vertical"]': { flex: 1, minWidth: 0, padding: `${t.vars.space[1]} 0` },
+        '&:focus-visible': focusRing(t),
+      }),
+    },
+  },
+
+  Accordion: {
+    styles: {
+      root: (t) => ({
+        border: `1px solid ${t.vars.color.border}`,
+        borderRadius: t.vars.radius.md,
+        overflow: 'hidden',
+      }),
+      item: (t) => ({ '& + &': { borderTop: `1px solid ${t.vars.color.border}` } }),
+      header: { margin: 0, font: 'inherit' },
+      trigger: (t) => ({
+        ...buttonReset,
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'space-between',
+        gap: t.vars.space[3],
+        width: '100%',
+        padding: `${t.vars.space[3]} ${t.vars.space[4]}`,
+        fontSize: t.vars.font.md,
+        fontWeight: 500,
+        color: t.vars.color.text,
+        textAlign: 'left',
+        cursor: 'pointer',
+        transition: `background ${t.vars.duration.fast}`,
+        '&::after': {
+          content: '""',
+          flexShrink: 0,
+          width: 7,
+          height: 7,
+          marginRight: 2,
+          borderRight: '2px solid currentColor',
+          borderBottom: '2px solid currentColor',
+          transform: 'translateY(-2px) rotate(45deg)',
+          transition: `transform ${t.vars.duration.normal}`,
+        },
+        '&[data-open]::after': { transform: 'translateY(2px) rotate(-135deg)' },
+        '&:hover': { background: t.vars.color.surfaceAlt },
+        '&:focus-visible': focusRing(t, -2),
+        '&[data-disabled]': { color: t.vars.color.textMuted, opacity: 0.6, cursor: 'not-allowed' },
+        '&[data-disabled]:hover': { background: 'transparent' },
+      }),
+      // The panel unmounts when closed, so only opening animates. Height comes from the 0fr -> 1fr grid row,
+      // which needs the content in a single child element.
+      panel: (t) => ({
+        display: 'grid',
+        gridTemplateRows: '1fr',
+        animation: `${expand} ${t.vars.duration.normal} ease-out`,
+        [reducedMotion]: { animation: 'none' },
+        '& > *': {
+          minHeight: 0,
+          overflow: 'hidden',
+          padding: `0 ${t.vars.space[4]}`,
+          fontSize: t.vars.font.md,
+          lineHeight: 1.5,
+          color: t.vars.color.textMuted,
+        },
+        // vertical padding on the child would keep it from collapsing to 0
+        '& > *::after': { content: '""', display: 'block', height: t.vars.space[3] },
+      }),
+    },
+  },
+
+  Table: {
+    styles: {
+      root: (t) => ({
+        width: '100%',
+        borderCollapse: 'collapse',
+        fontSize: t.vars.font.md,
+        color: t.vars.color.text,
+      }),
+      caption: (t) => ({
+        captionSide: 'top',
+        padding: `0 ${t.vars.space[3]} ${t.vars.space[2]}`,
+        textAlign: 'left',
+        fontSize: t.vars.font.sm,
+        color: t.vars.color.textMuted,
+      }),
+      headerCell: (t) => ({
+        padding: `${t.vars.space[2]} ${t.vars.space[3]}`,
+        borderBottom: `1px solid ${t.vars.color.border}`,
+        textAlign: 'left',
+        fontSize: t.vars.font.sm,
+        fontWeight: 600,
+        color: t.vars.color.textMuted,
+        whiteSpace: 'nowrap',
+        '&[data-sort]': { color: t.vars.color.text },
+        '&[data-align="end"]': { textAlign: 'right' },
+        '&[data-col="select"]': { width: 1, paddingRight: 0 },
+      }),
+      sortTrigger: (t) => ({
+        ...buttonReset,
+        display: 'inline-flex',
+        alignItems: 'center',
+        gap: t.vars.space[1],
+        borderRadius: t.vars.radius.sm,
+        cursor: 'pointer',
+        'th[data-align="end"] &': { flexDirection: 'row-reverse' },
+        '&::after': { content: '"↕"', opacity: 0.45 },
+        '&[data-sort="asc"]::after': { content: '"↑"', opacity: 1, color: t.vars.color.accent },
+        '&[data-sort="desc"]::after': { content: '"↓"', opacity: 1, color: t.vars.color.accent },
+        '&:hover': { color: t.vars.color.text },
+        '&:hover::after': { opacity: 1 },
+        '&:focus-visible': focusRing(t),
+        '&[data-disabled]': { cursor: 'default' },
+        '&[data-disabled]::after': { content: 'none' },
+      }),
+      row: (t) => ({
+        transition: `background ${t.vars.duration.fast}`,
+        'tbody > &:hover': { background: t.vars.color.surfaceAlt },
+        'tbody > &[data-selected]': { background: t.vars.color.accentSoft },
+        'tbody > &[data-disabled]': {
+          background: `color-mix(in srgb, ${t.vars.color.surfaceAlt} 55%, transparent)`,
+          color: t.vars.color.textMuted,
+        },
+      }),
+      cell: (t) => ({
+        padding: `${t.vars.space[2]} ${t.vars.space[3]}`,
+        borderBottom: `1px solid ${t.vars.color.border}`,
+        verticalAlign: 'middle',
+        '&[data-align="end"]': { textAlign: 'right', fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap' },
+        '&[data-truncate]': {
+          maxWidth: 220,
+          overflow: 'hidden',
+          textOverflow: 'ellipsis',
+          whiteSpace: 'nowrap',
+          color: t.vars.color.textMuted,
+        },
+        '&[data-col="select"]': { width: 1, paddingRight: 0 },
+        'tfoot &': { borderBottom: 0, fontSize: t.vars.font.sm, color: t.vars.color.textMuted },
+      }),
+      empty: (t) => ({
+        padding: `${t.vars.space[6]} ${t.vars.space[4]}`,
+        borderBottom: `1px solid ${t.vars.color.border}`,
+        textAlign: 'center',
+        color: t.vars.color.textMuted,
+      }),
+      loading: (t) => ({
+        padding: `${t.vars.space[6]} ${t.vars.space[4]}`,
+        borderBottom: `1px solid ${t.vars.color.border}`,
+        textAlign: 'center',
+        color: t.vars.color.textMuted,
+        '&::before': {
+          content: '""',
+          display: 'inline-block',
+          width: 14,
+          height: 14,
+          marginRight: t.vars.space[2],
+          verticalAlign: '-2px',
+          border: `2px solid ${t.vars.color.border}`,
+          borderTopColor: t.vars.color.accent,
+          borderRadius: t.vars.radius.full,
+          animation: `${spin} 0.8s linear infinite`,
+          [reducedMotion]: { animationDuration: '2.4s' },
+        },
+      }),
+    },
+  },
+}

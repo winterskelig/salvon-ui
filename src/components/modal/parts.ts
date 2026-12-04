@@ -1,0 +1,7 @@
+export { default as Root } from './ModalRoot'
+export { default as Trigger } from './ModalTrigger'
+export { default as Backdrop } from './ModalBackdrop'
+export { default as Popup } from './ModalPopup'
+export { default as Title } from './ModalTitle'
+export { default as Description } from './ModalDescription'
+export { default as Close } from './ModalClose'

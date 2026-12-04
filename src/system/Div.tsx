@@ -14,7 +14,7 @@ export type DivProps<Tag extends ElementType = 'div', S = {}> = Omit<ComponentPr
 
 type Props = {
   as?: ElementType
-  name?: string
+  themeKey?: string
   slot?: string
   state?: object
   base?: Ex<any>
@@ -23,9 +23,9 @@ type Props = {
   [prop: string]: any
 }
 
-export default function Div({ as: Tag = 'div', name, slot = 'root', state, base, ex, children, ...props }: Props) {
+export default function Div({ as: Tag = 'div', themeKey, slot = 'root', state, base, ex, children, ...props }: Props) {
   const theme = useTheme()
-  const themed: Ex<any> = name && (theme.components as Record<string, any>)[name]?.styles?.[slot]
+  const themed: Ex<any> = themeKey && (theme.components as Record<string, any>)[themeKey]?.styles?.[slot]
   const attrs = state ? { ...dataAttrs(state), ...props } : props
   const render = (p: Record<string, any>) =>
     typeof children === 'function' ? children(p, state) : <Tag {...p}>{children}</Tag>

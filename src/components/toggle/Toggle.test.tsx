@@ -45,3 +45,13 @@ test('theme supplies default props and styles, ex wins over theme', () => {
   expect(document.head.textContent).toContain('color:var(--sv-color-accent)')
   expect(document.head.textContent).toContain('--sv-color-accent:#4f46e5')
 })
+
+test('value prop does not change standalone behaviour', async () => {
+  render(<Toggle value="bold">Bold</Toggle>)
+  const btn = screen.getByRole('button', { name: 'Bold' })
+
+  await userEvent.click(btn)
+  expect(btn.getAttribute('aria-pressed')).toBe('true')
+  expect(btn.hasAttribute('data-roving-item')).toBe(false)
+  expect(btn.hasAttribute('tabindex')).toBe(false)
+})

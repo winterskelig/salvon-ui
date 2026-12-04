@@ -1,0 +1,323 @@
+import type { ThemeComponents } from '@salvon/ui'
+import { type ExFn, keyframes } from '@salvon/ui/esixs'
+
+const CELL = 32
+
+const popIn = keyframes({ from: { opacity: 0, transform: 'translateY(-4px) scale(0.98)' } })
+const popOut = keyframes({ to: { opacity: 0, transform: 'translateY(-4px) scale(0.98)' } })
+
+const card: ExFn = (t) => ({
+  display: 'inline-flex',
+  flexDirection: 'column',
+  gap: t.vars.space[3],
+  width: 'fit-content',
+  maxWidth: '100%',
+  padding: t.vars.space[3],
+  border: `1px solid ${t.vars.color.border}`,
+  borderRadius: t.vars.radius.lg,
+  background: t.vars.color.surface,
+  color: t.vars.color.text,
+  fontSize: t.vars.font.md,
+})
+
+const focusRing: ExFn = (t) => ({
+  '&:focus-visible': { outline: `2px solid ${t.vars.color.focus}`, outlineOffset: 1 },
+})
+
+const iconButton: ExFn = (t) => ({
+  display: 'grid',
+  placeItems: 'center',
+  flex: 'none',
+  width: 28,
+  height: 28,
+  padding: 0,
+  border: 0,
+  borderRadius: t.vars.radius.md,
+  background: 'transparent',
+  color: t.vars.color.textMuted,
+  cursor: 'pointer',
+  transition: `background ${t.vars.duration.fast}, color ${t.vars.duration.fast}`,
+  '&:hover': { background: t.vars.color.surfaceAlt, color: t.vars.color.text },
+  '&:disabled': { cursor: 'not-allowed', opacity: 0.5, background: 'transparent' },
+  ...focusRing(t, {}),
+})
+
+const gridCell: ExFn = (t) => ({
+  height: 36,
+  padding: 0,
+  border: 0,
+  borderRadius: t.vars.radius.md,
+  background: 'transparent',
+  color: t.vars.color.text,
+  font: 'inherit',
+  cursor: 'pointer',
+  transition: `background ${t.vars.duration.fast}`,
+  '&:hover': { background: t.vars.color.surfaceAlt },
+  '&[data-selected]': { background: t.vars.color.accent, color: t.vars.color.accentText },
+  ...focusRing(t, {}),
+})
+
+const pill: ExFn = (t) => ({
+  padding: `${t.vars.space[1]} ${t.vars.space[3]}`,
+  border: `1px solid ${t.vars.color.border}`,
+  borderRadius: t.vars.radius.full,
+  background: 'transparent',
+  color: t.vars.color.text,
+  font: 'inherit',
+  fontSize: t.vars.font.sm,
+  cursor: 'pointer',
+  transition: `background ${t.vars.duration.fast}`,
+  '&:hover': { background: t.vars.color.surfaceAlt },
+  ...focusRing(t, {}),
+})
+
+const actionButton: ExFn = (t) => ({
+  height: 30,
+  padding: `0 ${t.vars.space[3]}`,
+  border: 0,
+  borderRadius: t.vars.radius.md,
+  font: 'inherit',
+  fontWeight: 600,
+  cursor: 'pointer',
+  transition: `background ${t.vars.duration.fast}`,
+  ...focusRing(t, {}),
+})
+
+const field: Record<'root' | 'input' | 'clear' | 'trigger' | 'popup', ExFn> = {
+  root: (t) => ({
+    display: 'inline-flex',
+    alignItems: 'center',
+    gap: 2,
+    height: 36,
+    maxWidth: '100%',
+    padding: `0 ${t.vars.space[1]} 0 ${t.vars.space[3]}`,
+    border: `1px solid ${t.vars.color.border}`,
+    borderRadius: t.vars.radius.md,
+    background: t.vars.color.surface,
+    transition: `border-color ${t.vars.duration.fast}, box-shadow ${t.vars.duration.fast}`,
+    '&:hover': { borderColor: t.vars.color.textMuted },
+    '&:focus-within, &[data-open]': {
+      borderColor: t.vars.color.focus,
+      boxShadow: `0 0 0 1px ${t.vars.color.focus}`,
+    },
+    '&[data-disabled]': {
+      background: t.vars.color.surfaceAlt,
+      borderColor: t.vars.color.border,
+      opacity: 0.6,
+      cursor: 'not-allowed',
+    },
+  }),
+  input: (t) => ({
+    flex: 1,
+    minWidth: 0,
+    padding: 0,
+    border: 0,
+    background: 'transparent',
+    color: t.vars.color.text,
+    font: 'inherit',
+    fontVariantNumeric: 'tabular-nums',
+    // the ring is drawn by the root
+    '&, &:focus-visible': { outline: 'none' },
+    '&::placeholder': { color: t.vars.color.textMuted },
+    '&:disabled': { cursor: 'not-allowed' },
+  }),
+  clear: iconButton,
+  trigger: (t) => ({
+    ...iconButton(t, {}),
+    '&[data-open]': { background: t.vars.color.accentSoft, color: t.vars.color.accent },
+  }),
+  popup: (t) => ({
+    zIndex: 1000,
+    borderRadius: t.vars.radius.lg,
+    boxShadow: t.vars.shadow.lg,
+    transformOrigin: 'top left',
+    outline: 'none',
+    '&[data-side="top"]': { transformOrigin: 'bottom left' },
+    '&[data-open]': { animation: `${popIn} ${t.vars.duration.normal} ease-out` },
+    '&[data-closed]': { animation: `${popOut} ${t.vars.duration.fast} ease-in forwards` },
+    '@media (prefers-reduced-motion: reduce)': { '&[data-open], &[data-closed]': { animation: 'none' } },
+  }),
+}
+
+export const components: ThemeComponents = {
+  Calendar: {
+    styles: {
+      root: card,
+      header: {
+        position: 'relative',
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        gap: 2,
+        minHeight: 28,
+      },
+      // out of flow, so the title stays centred when a range panel renders only one arrow
+      prevButton: (t) => ({ ...iconButton(t, {}), position: 'absolute', left: 0, top: 0 }),
+      nextButton: (t) => ({ ...iconButton(t, {}), position: 'absolute', right: 0, top: 0 }),
+      viewButton: (t) => ({
+        padding: `${t.vars.space[1]} 6px`,
+        border: 0,
+        borderRadius: t.vars.radius.sm,
+        background: 'transparent',
+        color: t.vars.color.text,
+        font: 'inherit',
+        fontWeight: 600,
+        cursor: 'pointer',
+        '&:hover': { background: t.vars.color.surfaceAlt },
+        '&:disabled': { cursor: 'default', background: 'transparent' },
+        ...focusRing(t, {}),
+      }),
+      dayGrid: { width: CELL * 7, rowGap: 2 },
+      weekday: (t) => ({
+        height: 28,
+        lineHeight: '28px',
+        textAlign: 'center',
+        fontSize: t.vars.font.sm,
+        color: t.vars.color.textMuted,
+      }),
+      day: (t) => ({
+        position: 'relative',
+        height: CELL,
+        padding: 0,
+        border: 0,
+        borderRadius: t.vars.radius.md,
+        background: 'transparent',
+        color: t.vars.color.text,
+        font: 'inherit',
+        fontVariantNumeric: 'tabular-nums',
+        cursor: 'pointer',
+        transition: `background ${t.vars.duration.fast}`,
+        '&:hover': { background: t.vars.color.surfaceAlt },
+        '&:focus-visible': { outline: `2px solid ${t.vars.color.focus}`, outlineOffset: 1, zIndex: 1 },
+        '&[data-outside-month]': { color: t.vars.color.textMuted, opacity: 0.6 },
+        '&[data-today]': {
+          color: t.vars.color.accent,
+          fontWeight: 700,
+          '&::after': {
+            content: '""',
+            position: 'absolute',
+            left: '50%',
+            bottom: 3,
+            width: 4,
+            height: 4,
+            marginLeft: -2,
+            borderRadius: t.vars.radius.full,
+            background: 'currentColor',
+          },
+        },
+        // square cells with no column gap join into one strip; only the two ends keep a rounded side
+        '&[data-in-range]': { background: t.vars.color.accentSoft, borderRadius: 0 },
+        '&[data-selected]': { background: t.vars.color.accent, color: t.vars.color.accentText },
+        '&[data-range-start]': { borderTopRightRadius: 0, borderBottomRightRadius: 0 },
+        '&[data-range-end]': { borderTopLeftRadius: 0, borderBottomLeftRadius: 0 },
+        '&[data-range-start][data-range-end]': { borderRadius: t.vars.radius.md },
+        '&[data-disabled]': {
+          background: 'transparent',
+          color: t.vars.color.textMuted,
+          opacity: 0.45,
+          textDecoration: 'line-through',
+          cursor: 'not-allowed',
+        },
+      }),
+      monthGrid: (t) => ({ width: CELL * 7, gap: t.vars.space[1] }),
+      month: gridCell,
+      yearGrid: (t) => ({ width: CELL * 7, gap: t.vars.space[1] }),
+      year: (t) => ({ ...gridCell(t, {}), fontVariantNumeric: 'tabular-nums' }),
+      time: (t) => ({
+        display: 'inline-flex',
+        alignItems: 'center',
+        alignSelf: 'flex-start',
+        gap: 2,
+        padding: `2px ${t.vars.space[1]} 2px ${t.vars.space[2]}`,
+        border: `1px solid ${t.vars.color.border}`,
+        borderRadius: t.vars.radius.md,
+        '&[data-focused]': { borderColor: t.vars.color.focus, boxShadow: `0 0 0 1px ${t.vars.color.focus}` },
+        '&[data-disabled]': { opacity: 0.5 },
+      }),
+      timeInput: (t) => ({
+        width: '9ch',
+        padding: 0,
+        border: 0,
+        background: 'transparent',
+        color: t.vars.color.text,
+        font: 'inherit',
+        fontVariantNumeric: 'tabular-nums',
+        '&, &:focus-visible': { outline: 'none' },
+        '&::selection': { background: t.vars.color.accentSoft, color: t.vars.color.text },
+      }),
+      timeMeridiem: (t) => ({
+        ...pill(t, {}),
+        padding: `2px ${t.vars.space[2]}`,
+        borderRadius: t.vars.radius.sm,
+        fontWeight: 600,
+      }),
+      timeColumn: {
+        display: 'flex',
+        flexDirection: 'column',
+        alignItems: 'center',
+        gap: 2,
+        '&[data-disabled]': { opacity: 0.5 },
+      },
+      timeColumnInput: (t) => ({
+        width: 48,
+        height: 40,
+        padding: 0,
+        border: `1px solid ${t.vars.color.border}`,
+        borderRadius: t.vars.radius.md,
+        background: t.vars.color.surface,
+        color: t.vars.color.text,
+        font: 'inherit',
+        fontSize: t.vars.font.lg,
+        fontVariantNumeric: 'tabular-nums',
+        textAlign: 'center',
+        '&:read-only': { cursor: 'default' },
+        '&:focus-visible': { outline: `2px solid ${t.vars.color.focus}`, outlineOffset: -1 },
+      }),
+      timeIncrement: iconButton,
+      timeDecrement: iconButton,
+      summary: (t) => ({
+        marginRight: 'auto',
+        fontSize: t.vars.font.sm,
+        color: t.vars.color.textMuted,
+        fontVariantNumeric: 'tabular-nums',
+        '&[data-empty]::before': { content: '"No dates selected"' },
+      }),
+      quickAction: pill,
+      clear: (t) => ({
+        ...actionButton(t, {}),
+        background: 'transparent',
+        color: t.vars.color.textMuted,
+        '&:hover': { background: t.vars.color.surfaceAlt, color: t.vars.color.text },
+      }),
+      apply: (t) => ({
+        ...actionButton(t, {}),
+        background: t.vars.color.accent,
+        color: t.vars.color.accentText,
+        '&:hover': { background: t.vars.color.accentHover },
+      }),
+    },
+  },
+  RangeCalendar: {
+    styles: {
+      root: card,
+      panels: (t) => ({ flexWrap: 'wrap', gap: t.vars.space[5] }),
+      panel: (t) => ({ display: 'flex', flexDirection: 'column', gap: t.vars.space[3] }),
+      preset: pill,
+    },
+  },
+  PickerInput: {
+    slotProps: {
+      input: { size: 16 },
+      popup: { placement: 'bottom-start', offset: 6 },
+    },
+    styles: field,
+  },
+  RangePickerInput: {
+    defaultProps: { separator: ' → ' },
+    slotProps: {
+      input: { size: 24 },
+      popup: { placement: 'bottom-start', offset: 6 },
+    },
+    styles: field,
+  },
+}

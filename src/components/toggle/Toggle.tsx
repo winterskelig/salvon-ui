@@ -1,6 +1,8 @@
+import { useContext } from 'react'
 import { useControllableState } from '../../hook/use-controllable-state'
 import { Div, type DivProps, useProps } from '../../system'
 import { composeEventHandlers } from '../../utils/compose-event-handlers'
+import { ToggleGroupContext } from '../toggle-group/context'
 
 export type ToggleState = {
   pressed: boolean
@@ -8,6 +10,7 @@ export type ToggleState = {
 }
 
 export type ToggleProps = DivProps<'button', ToggleState> & {
+  value?: string
   pressed?: boolean
   defaultPressed?: boolean
   onPressedChange?: (pressed: boolean) => void
@@ -15,20 +18,29 @@ export type ToggleProps = DivProps<'button', ToggleState> & {
 
 export default function Toggle(props: ToggleProps) {
   const { pressed, defaultPressed = false, onPressedChange, onClick, ...rest } = useProps('Toggle', props)
+  const group = useContext(ToggleGroupContext)
+  const { value } = rest
+  const grouped = group && value !== undefined
   const [on, setOn] = useControllableState({
-    value: pressed,
+    value: grouped ? group.value.includes(value) : pressed,
     defaultValue: defaultPressed,
-    onChange: onPressedChange,
+    onChange: (next) => {
+      onPressedChange?.(next)
+      if (grouped) group.setPressed(value, next)
+    },
   })
+  const disabled = group?.disabled || rest.disabled
 
   return (
     <Div
       as="button"
-      name="Toggle"
-      state={{ pressed: on, disabled: !!rest.disabled }}
+      themeKey="Toggle"
+      state={{ pressed: on, disabled: !!disabled }}
       type="button"
       aria-pressed={on}
+      {...(group && { 'data-roving-item': on ? 'active' : '' })}
       {...rest}
+      disabled={disabled}
       onClick={composeEventHandlers(onClick, () => setOn(!on))}
     />
   )

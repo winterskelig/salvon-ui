@@ -1,7 +1,4 @@
 import { createRoot } from 'react-dom/client'
-import { Toggle } from '@salvon/ui'
-import '@salvon/ui/styles.css'
+import App from './App'
 
-createRoot(document.getElementById('root')!).render(
-  <Toggle onPressedChange={console.log}>Bold</Toggle>,
-)
+createRoot(document.getElementById('root')!).render(<App />)
