@@ -17,8 +17,7 @@ export function Toggle({ pressed, defaultPressed = false, onPressedChange, onCli
   return (
     <button
       type="button"
-      aria-pressed={on}
-      data-state={on ? 'on' : 'off'}
+      aria-on={on}
       {...rest}
       onClick={(e) => {
         onClick?.(e)
