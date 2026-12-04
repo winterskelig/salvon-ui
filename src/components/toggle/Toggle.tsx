@@ -1,5 +1,5 @@
 import { useControllableState } from '../../hook/use-controllable-state'
-import { Part, type PartProps, useProps } from '../../system'
+import { Div, type DivProps, useProps } from '../../system'
 import { composeEventHandlers } from '../../utils/compose-event-handlers'
 
 export type ToggleState = {
@@ -7,7 +7,7 @@ export type ToggleState = {
   disabled: boolean
 }
 
-export type ToggleProps = PartProps<'button', ToggleState> & {
+export type ToggleProps = DivProps<'button', ToggleState> & {
   pressed?: boolean
   defaultPressed?: boolean
   onPressedChange?: (pressed: boolean) => void
@@ -22,7 +22,7 @@ export default function Toggle(props: ToggleProps) {
   })
 
   return (
-    <Part
+    <Div
       as="button"
       name="Toggle"
       state={{ pressed: on, disabled: !!rest.disabled }}

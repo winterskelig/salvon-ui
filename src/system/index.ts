@@ -1,4 +1,4 @@
-export { default as Part } from './Part'
+export { default as Div } from './Div'
 export { default as ThemeProvider } from './ThemeProvider'
 export { createTheme } from './theme'
 export { useProps } from './use-props'
@@ -6,6 +6,6 @@ export { useTheme, useThemeMode } from './use-theme'
 
 export type { ComponentTheme, ThemeComponents } from './components'
 export type { ThemeMode } from './context'
-export type { CallableNode, PartProps, PartRenderProps } from './Part'
+export type { CallableNode, DivProps, DivRenderProps } from './Div'
 export type { ThemeProviderProps } from './ThemeProvider'
 export type { Register, Theme, ThemeOf, ThemeOptions, Tokens, Vars } from './theme'

@@ -3,18 +3,18 @@ import { ClassNames, type Ex, resolveEx } from '../esixs'
 import { dataAttrs } from '../utils/data-attrs'
 import { useTheme } from './use-theme'
 
-export type PartRenderProps = HTMLAttributes<any> & { ref?: Ref<any> }
+export type DivRenderProps = HTMLAttributes<any> & { ref?: Ref<any> }
 
-export type CallableNode<S = {}> = ReactNode | ((props: PartRenderProps, state: S) => ReactNode)
+export type CallableNode<S = {}> = ReactNode | ((props: DivRenderProps, state: S) => ReactNode)
 
-export type PartProps<Tag extends ElementType, S = {}> = Omit<ComponentPropsWithRef<Tag>, 'children'> & {
+export type DivProps<Tag extends ElementType = 'div', S = {}> = Omit<ComponentPropsWithRef<Tag>, 'children'> & {
   ex?: Ex<S>
   children?: CallableNode<S>
 }
 
 type Props = {
   as?: ElementType
-  name: string
+  name?: string
   slot?: string
   state?: object
   base?: Ex<any>
@@ -23,9 +23,9 @@ type Props = {
   [prop: string]: any
 }
 
-export default function Part({ as: Tag = 'div', name, slot = 'root', state, base, ex, children, ...props }: Props) {
+export default function Div({ as: Tag = 'div', name, slot = 'root', state, base, ex, children, ...props }: Props) {
   const theme = useTheme()
-  const themed: Ex<any> = (theme.components as Record<string, any>)[name]?.styles?.[slot]
+  const themed: Ex<any> = name && (theme.components as Record<string, any>)[name]?.styles?.[slot]
   const attrs = state ? { ...dataAttrs(state), ...props } : props
   const render = (p: Record<string, any>) =>
     typeof children === 'function' ? children(p, state) : <Tag {...p}>{children}</Tag>
