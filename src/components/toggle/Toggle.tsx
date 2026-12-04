@@ -1,13 +1,20 @@
-import type { ComponentPropsWithRef } from 'react'
 import { useControllableState } from '../../hook/use-controllable-state'
+import { Part, type PartProps, useProps } from '../../system'
+import { composeEventHandlers } from '../../utils/compose-event-handlers'
 
-export interface ToggleProps extends Omit<ComponentPropsWithRef<'button'>, 'onChange'> {
+export type ToggleState = {
+  pressed: boolean
+  disabled: boolean
+}
+
+export type ToggleProps = PartProps<'button', ToggleState> & {
   pressed?: boolean
   defaultPressed?: boolean
   onPressedChange?: (pressed: boolean) => void
 }
 
-export function Toggle({ pressed, defaultPressed = false, onPressedChange, onClick, ...rest }: ToggleProps) {
+export default function Toggle(props: ToggleProps) {
+  const { pressed, defaultPressed = false, onPressedChange, onClick, ...rest } = useProps('Toggle', props)
   const [on, setOn] = useControllableState({
     value: pressed,
     defaultValue: defaultPressed,
@@ -15,16 +22,14 @@ export function Toggle({ pressed, defaultPressed = false, onPressedChange, onCli
   })
 
   return (
-    <button
+    <Part
+      as="button"
+      name="Toggle"
+      state={{ pressed: on, disabled: !!rest.disabled }}
       type="button"
       aria-pressed={on}
-      data-pressed={on ? '' : undefined}
-      data-disabled={rest.disabled ? '' : undefined}
       {...rest}
-      onClick={(e) => {
-        onClick?.(e)
-        if (!e.defaultPrevented) setOn(!on)
-      }}
+      onClick={composeEventHandlers(onClick, () => setOn(!on))}
     />
   )
 }
