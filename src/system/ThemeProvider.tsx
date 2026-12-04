@@ -19,7 +19,6 @@ export default function ThemeProvider({ theme, mode, defaultMode, onModeChange, 
     onChange: onModeChange as (mode: string | undefined) => void,
   })
 
-  // the mode lives only in this attribute - any subtree can opt into another mode by setting it itself
   const attr = `data-${theme.prefix}-mode`
   useLayoutEffect(() => {
     if (current) document.documentElement.setAttribute(attr, current)

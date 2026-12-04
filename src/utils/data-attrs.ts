@@ -6,7 +6,6 @@ function attrName(key: string) {
   return name
 }
 
-// { pressed: true, orientation: 'vertical', disabled: false } -> { 'data-pressed': '', 'data-orientation': 'vertical' }
 export function dataAttrs(state: object) {
   const attrs: Record<string, string> = {}
   for (const [key, value] of Object.entries(state)) {

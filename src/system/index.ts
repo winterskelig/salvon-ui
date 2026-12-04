@@ -6,6 +6,6 @@ export { useTheme, useThemeMode } from './use-theme'
 
 export type { ComponentTheme, ThemeComponents } from './components'
 export type { ThemeMode } from './context'
-export type { PartChildren, PartProps, PartRenderProps } from './Part'
+export type { CallableNode, PartProps, PartRenderProps } from './Part'
 export type { ThemeProviderProps } from './ThemeProvider'
 export type { Register, Theme, ThemeOf, ThemeOptions, Tokens, Vars } from './theme'

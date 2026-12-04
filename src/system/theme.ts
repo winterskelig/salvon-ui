@@ -5,14 +5,11 @@ export type Tokens = { [key: string]: string | number | Tokens }
 
 type DeepPartial<T> = { [K in keyof T]?: T[K] extends Tokens ? DeepPartial<T[K]> : T[K] }
 
-// same shape as tokens, every leaf is a `var(--prefix-path)` reference
 export type Vars<T> = { [K in keyof T]: T[K] extends Tokens ? Vars<T[K]> : string }
 
 export type ThemeOptions<T extends Tokens, M extends string> = {
-  // css variable prefix, `sv` gives `--sv-color-accent`
   prefix?: string
   tokens: T
-  // freely named modes (light, dark, high-contrast...), each overrides only the tokens it changes
   modes?: Record<M, DeepPartial<NoInfer<T>>>
   defaultMode?: NoInfer<M>
   components?: ThemeComponents
@@ -58,7 +55,6 @@ export function createTheme<T extends Tokens, M extends string = never>(options:
   const root: Record<string, string | number> = {}
   const vars = flatten(tokens, prefix, root) as Vars<T>
 
-  // modes are emitted once as attribute selectors, so switching a mode never re-renders components
   const globalStyles: CSSObject = { ':root': root }
   for (const mode in modes) {
     const overrides: Record<string, string | number> = {}
