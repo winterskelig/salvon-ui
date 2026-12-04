@@ -30,7 +30,7 @@ export default function PickerInputPopup(props: PickerInputPopupProps) {
   useFocusTrap(popupRef, open)
   // must stay below useFocusTrap: the trap focuses the first tabbable, the date picker pattern wants the grid
   useEffect(() => {
-    if (open) popupRef.current?.querySelector<HTMLElement>('[role="grid"] [tabindex="0"]')?.focus()
+    if (open) popupRef.current?.querySelector<HTMLElement>('[role="grid"] [tabindex="0"]')?.focus({ preventScroll: true })
   }, [open])
 
   if (!presence.mounted) return null

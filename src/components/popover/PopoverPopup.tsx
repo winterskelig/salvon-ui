@@ -32,7 +32,7 @@ export default function PopoverPopup(props: PopoverPopupProps) {
   useEffect(() => {
     const popup = presence.ref.current
     if (!open || modal || !popup) return
-    if (!popup.contains(document.activeElement)) (popup.querySelector<HTMLElement>(tabbable) ?? popup).focus()
+    if (!popup.contains(document.activeElement)) (popup.querySelector<HTMLElement>(tabbable) ?? popup).focus({ preventScroll: true })
 
     return () => {
       // focus that already moved elsewhere (outside press on another control) is left alone

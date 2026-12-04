@@ -13,7 +13,7 @@ export function useFocusTrap(ref: RefObject<HTMLElement | null>, enabled = true)
     const previous = document.activeElement as HTMLElement | null
     const items = () => [...node.querySelectorAll<HTMLElement>(tabbable)]
     traps.push(node)
-    if (!node.contains(previous)) (items()[0] ?? node).focus()
+    if (!node.contains(previous)) (items()[0] ?? node).focus({ preventScroll: true })
 
     function onKeyDown(event: KeyboardEvent) {
       if (event.key !== 'Tab' || traps.at(-1) !== node) return
