@@ -10,3 +10,4 @@ docker/.docker.env
 frontend/docker/.docker.env
 .fleet
 env.ts
+internal-docs/

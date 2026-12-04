@@ -30,7 +30,7 @@
   },
   "scripts": {
     "dev": "vite",
-    "build": "tsdown && node -e \"require('fs').copyFileSync('src/styles/theme.css','dist/styles.css')\"",
+    "build": "tsdown && node -e \"require('fs').copyFileSync('src/styles/styles.css','dist/styles.css')\"",
     "test": "vitest",
     "typecheck": "tsc --noEmit",
     "prepublishOnly": "npm run typecheck && vitest run && npm run build"
