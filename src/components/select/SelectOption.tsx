@@ -2,6 +2,7 @@ import { type MouseEvent, useEffect, useRef, useSyncExternalStore } from 'react'
 import { Div, type DivProps, useProps } from '../../system'
 import { composeEventHandlers } from '../../utils/compose-event-handlers'
 import { mergeRefs } from '../../utils/merge-refs'
+import { scrollIntoList } from '../../utils/scroll-into-list'
 import { useSelectContext } from './context'
 import type { SelectOption as Option } from './SelectRoot'
 
@@ -28,7 +29,7 @@ export default function SelectOption(props: SelectOptionProps) {
   const node = useRef<HTMLLIElement>(null)
 
   useEffect(() => {
-    if (highlighted) node.current?.scrollIntoView?.({ block: 'nearest' })
+    if (highlighted && node.current) scrollIntoList(node.current)
   }, [highlighted])
 
   return (

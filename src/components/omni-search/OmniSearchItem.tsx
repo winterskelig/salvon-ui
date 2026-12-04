@@ -2,6 +2,7 @@ import { useEffect, useRef, useSyncExternalStore } from 'react'
 import { Div, type DivProps, useProps } from '../../system'
 import { composeEventHandlers } from '../../utils/compose-event-handlers'
 import { mergeRefs } from '../../utils/merge-refs'
+import { scrollIntoList } from '../../utils/scroll-into-list'
 import { useOmniSearchContext } from './context'
 import OmniSearchShortcut from './OmniSearchShortcut'
 import type { OmniSearchItemType } from './types'
@@ -23,7 +24,7 @@ export default function OmniSearchItem(props: OmniSearchItemProps) {
   const itemRef = useRef<HTMLElement>(null)
 
   useEffect(() => {
-    if (highlighted) itemRef.current?.scrollIntoView({ block: 'nearest' })
+    if (highlighted && itemRef.current) scrollIntoList(itemRef.current)
   }, [highlighted])
 
   return (

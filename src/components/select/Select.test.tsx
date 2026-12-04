@@ -292,3 +292,26 @@ test('moving the highlight re-renders only the affected options', async () => {
   await userEvent.keyboard('{Enter}{ArrowDown}')
   expect(screen.getByRole('option', { name: '✓ Apricot' })).not.toBeNull()
 })
+
+test('clicking the label focuses the input without opening, pressing the control opens', async () => {
+  render(
+    <>
+      <label htmlFor="fruit">Pick a fruit</label>
+      <Select.Root options={fruits}>
+        <Select.Control data-testid="control">
+          <Select.Input id="fruit" />
+        </Select.Control>
+        <Select.Popup>
+          <Select.List />
+        </Select.Popup>
+      </Select.Root>
+    </>,
+  )
+
+  await userEvent.click(screen.getByText('Pick a fruit'))
+  expect(document.activeElement).toBe(screen.getByRole('combobox'))
+  expect(screen.queryByRole('listbox')).toBeNull()
+
+  await userEvent.click(screen.getByTestId('control'))
+  expect(screen.getByRole('listbox')).toBeTruthy()
+})

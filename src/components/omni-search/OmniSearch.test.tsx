@@ -4,9 +4,6 @@ import { useState } from 'react'
 import { ThemeProvider, createTheme } from '../../system'
 import { OmniSearch, type OmniSearchGroupType, type OmniSearchRootProps } from '.'
 
-const scrollIntoView = vi.fn()
-Element.prototype.scrollIntoView = scrollIntoView
-
 const onSelect = vi.fn()
 const stay = vi.fn(() => false)
 const renders = vi.fn()
@@ -135,7 +132,6 @@ test('arrow keys move the highlight with wrap, Home/End jump, typing resets it',
   expect(highlighted()).toEqual([options[1]])
   expect(options[1].getAttribute('aria-selected')).toBe('true')
   expect(input.getAttribute('aria-activedescendant')).toBe(options[1].id)
-  expect(scrollIntoView.mock.contexts.at(-1)).toBe(options[1])
 
   await userEvent.keyboard('{ArrowUp}{ArrowUp}')
   expect(highlighted()).toEqual([options[3]])

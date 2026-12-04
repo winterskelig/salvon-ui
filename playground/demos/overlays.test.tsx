@@ -6,7 +6,6 @@ import { demos } from './overlays'
 
 // jsdom lacks both: sonner captures the pointer on press, OmniSearch scrolls the highlighted row into view
 Element.prototype.setPointerCapture = () => {}
-Element.prototype.scrollIntoView = () => {}
 
 function renderDemo(id: string) {
   const demo = demos.find((entry) => entry.id === id)!
