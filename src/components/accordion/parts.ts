@@ -1,0 +1,5 @@
+export { default as Root } from './AccordionRoot'
+export { default as Item } from './AccordionItem'
+export { default as Header } from './AccordionHeader'
+export { default as Trigger } from './AccordionTrigger'
+export { default as Panel } from './AccordionPanel'

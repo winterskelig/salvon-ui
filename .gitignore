@@ -1,0 +1,13 @@
+.DS_Store
+/node_modules/
+
+# React Router
+/.react-router/
+/build/
+.idea/
+.vscode/*
+docker/.docker.env
+frontend/docker/.docker.env
+.fleet
+env.ts
+internal-docs/

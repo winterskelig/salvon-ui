@@ -1,0 +1,5 @@
+export { default as Root } from './SliderRoot'
+export { default as Track } from './SliderTrack'
+export { default as Indicator } from './SliderIndicator'
+export { default as Thumb } from './SliderThumb'
+export { default as Value } from './SliderValue'
